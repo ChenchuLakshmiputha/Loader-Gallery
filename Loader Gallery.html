@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Loader Gallery</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #0d0d0d;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+body::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle, rgba(169,124,255,0.05) 0%, transparent 70%);
+  animation: rotateBG 60s linear infinite;
+  z-index: -1;
+}
+@keyframes rotateBG { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #a97cff;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: float 10s linear infinite;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.particle:nth-child(1){top:10%; left:20%; animation-delay:0s;}
+.particle:nth-child(2){top:50%; left:80%; animation-delay:2s;}
+.particle:nth-child(3){top:70%; left:40%; animation-delay:4s;}
+.particle:nth-child(4){top:30%; left:60%; animation-delay:1s;}
+.particle:nth-child(5){top:80%; left:10%; animation-delay:3s;}
+@keyframes float {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-100px) translateX(50px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+h1 {
+  color: #a97cff;
+  margin-bottom: 2rem;
+  text-align: center;
+  text-shadow: 0 0 20px #a97cff;
+}
+.loader-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4rem;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  z-index: 1;
+  position: relative;
+}
+.loader-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 0;
+  cursor: pointer; 
+}
+.loader-section h2 {
+  color: #a97cff;
+  font-size: 1rem;
+  margin: 0;
+  text-align: center;
+}
+.loader-section:hover ~ .particle {
+  box-shadow: 0 0 8px #fff, 0 0 16px #a97cff;
+  transform: scale(1.5);
+}
+
+/* 1. Bouncing Dots */
+.bouncing-dots { display: flex; gap: 10px; }
+.bouncing-dots div {
+  width: 12px; height: 12px; background: #a97cff; border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.bouncing-dots div:hover { transform: scale(1.5); box-shadow:0 0 10px #a97cff,0 0 20px #fff;}
+.bouncing-dots div:nth-child(2){ animation-delay: 0.2s; }
+.bouncing-dots div:nth-child(3){ animation-delay: 0.4s; }
+@keyframes bounce{0%{transform:translateY(0);}50%{transform:translateY(-12px);background:#fff;}100%{transform:translateY(0);background:#a97cff;}}
+
+/* 2. Spinning Circle */
+.spinner { position: relative; width:50px;height:50px; transition: transform 0.3s;}
+.spinner:hover { transform: scale(1.2);}
+.spinner div{position:absolute;width:100%;height:100%;border:5px solid transparent;border-top-color:#a97cff;border-radius:50%;animation: spin 1s linear infinite;box-shadow:0 0 6px #a97cff,0 0 12px #a97cff,0 0 20px #fff;}
+.spinner div:nth-child(2){border:5px solid transparent;border-bottom-color:#fff;animation-delay:-0.5s;}
+@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+
+/* 3. Rotating Cube */
+.cube-loader { width:40px;height:40px; perspective:100px; }
+.cube { width:100%;height:100%; background:#a97cff; animation:cubeRotate 1.5s infinite linear; transition: transform 0.3s, box-shadow 0.3s;}
+.cube-loader:hover .cube { transform: rotateX(45deg) rotateY(45deg) scale(1.3); box-shadow:0 0 15px #a97cff,0 0 30px #fff;}
+@keyframes cubeRotate {0%{transform:rotateX(0deg) rotateY(0deg);}25%{transform:rotateX(180deg) rotateY(0deg);}50%{transform:rotateX(180deg) rotateY(180deg);}75%{transform:rotateX(0deg) rotateY(180deg);}100%{transform:rotateX(0deg) rotateY(0deg);}}
+
+/* 4. Wave Loader */
+.wave-loader { display:flex; gap:3px; align-items:flex-end; height:25px;}
+.wave-loader div{width:6px;height:6px;background:#a97cff;animation: wave 1s infinite;transition: transform 0.3s, background 0.3s;}
+.wave-loader:hover div{ transform: scaleY(2); background:#fff;}
+.wave-loader div:nth-child(1){animation-delay:0s;} .wave-loader div:nth-child(2){animation-delay:0.1s;}
+.wave-loader div:nth-child(3){animation-delay:0.2s;} .wave-loader div:nth-child(4){animation-delay:0.3s;}
+.wave-loader div:nth-child(5){animation-delay:0.4s;}
+@keyframes wave{0%,100%{transform:scaleY(0.3);background:#a97cff;}50%{transform:scaleY(1);background:#fff;}}
+
+/* 5. Pulse Loader */
+.pulse-loader{width:30px;height:30px;border-radius:50%;background:#a97cff;animation:pulse 1s infinite;}
+.pulse-loader:hover{box-shadow:0 0 15px #a97cff,0 0 30px #fff;transform:scale(1.3);}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.5);opacity:0.5;}}
+
+/* 6. Orbiting Dots */
+.orbit-loader{position:relative;width:40px;height:40px;}
+.orbit-loader div{position:absolute;width:8px;height:8px;background:#a97cff;border-radius:50%;top:50%;left:50%;margin:-4px 0 0 -4px;animation:orbit 2s linear infinite;}
+.orbit-loader div:nth-child(2){animation-delay:1s;}
+@keyframes orbit{0%{transform:rotate(0deg) translateX(15px) rotate(0deg);}100%{transform:rotate(360deg) translateX(15px) rotate(-360deg);}}
+
+/* 7. Zig-Zag Dots */
+.zigzag-loader{display:flex;gap:4px;}
+.zigzag-loader div{width:8px;height:8px;background:#a97cff;border-radius:50%;animation:zigzag 0.6s infinite alternate;}
+.zigzag-loader div:nth-child(2){animation-delay:0.1s;} .zigzag-loader div:nth-child(3){animation-delay:0.2s;}
+@keyframes zigzag{0%{transform:translateY(0);}50%{transform:translateY(-12px);}100%{transform:translateY(0);}}
+
+/* 8. Fading Bars Loader */
+.fading-bars{display:flex;gap:3px;}
+.fading-bars div{width:5px;height:20px;background:#a97cff;animation:fadeBar 1s infinite;}
+.fading-bars div:nth-child(2){animation-delay:0.1s;} .fading-bars div:nth-child(3){animation-delay:0.2s;} .fading-bars div:nth-child(4){animation-delay:0.3s;} .fading-bars div:nth-child(5){animation-delay:0.4s;}
+@keyframes fadeBar{0%,100%{opacity:0.3;}50%{opacity:1;}}
+</style>
+</head>
+<body>
+
+<h1>Loader Gallery</h1>
+<div class="loader-gallery">
+  <div class="loader-section"><h2>Bouncing Dots</h2><div class="bouncing-dots"><div></div><div></div><div></div></div></div>
+  <div class="loader-section"><h2>Spinning Circle</h2><div class="spinner"><div></div><div></div></div></div>
+  <div class="loader-section"><h2>Rotating Cube</h2><div class="cube-loader"><div class="cube"></div></div></div>
+  <div class="loader-section"><h2>Wave Loader</h2><div class="wave-loader"><div></div><div></div><div></div><div></div><div></div></div></div>
+
+  <div class="loader-section"><h2>Pulse Loader</h2><div class="pulse-loader"></div></div>
+  <div class="loader-section"><h2>Orbiting Dots</h2><div class="orbit-loader"><div></div><div></div></div></div>
+  <div class="loader-section"><h2>Zig-Zag Dots</h2><div class="zigzag-loader"><div></div><div></div><div></div></div></div>
+  <div class="loader-section"><h2>Fading Bars</h2><div class="fading-bars"><div></div><div></div><div></div><div></div><div></div></div></div>
+</div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+</body>
+</html>
